@@ -4,15 +4,16 @@
 |------------------|-----------------------------------------|
 | Document ID      | HM-SRS-001                              |
 | Revision         | A (draft)                               |
-| Status           | Under review                            |
+| Status           | Approved — baseline `srs-revA`          |
 | Project          | zcu208-health-monitor                   |
 | Author           | Christian Rangel                        |
 
 ### Revision history
 
-| Rev | Date       | Author           | Description                 |
-|-----|------------|------------------|-----------------------------|
-| A   | 2026-12-08 | Christian Rangel | Initial draft for review    |
+| Rev | Date       | Author           | Description                                           |
+|-----|------------|------------------|-------------------------------------------------------|
+| A   | 2026-12-08 | Christian Rangel | Initial draft for review                              |
+| A   | 2026-12-09 | Christian Rangel | Reviewed and approved, no content changes. Baselined. |
 
 ---
 
@@ -93,7 +94,7 @@ verification method:
 ```
             ┌────────────────────────────── ZCU208 ──────────────────────────────┐
             │                                                                    │
-            │   APU (Linux)                          PL                          │
+            │   APU (Linux)                          PL                           │
             │  ┌────────────────────┐  AXI4-Lite   ┌──────────────────┐          │
             │  │ health_monitor_app │ ───────────▶ │  health_monitor  │ ──▶ LEDs │
             │  │       (UIO)        │ ◀─── IRQ ─── │                  │          │

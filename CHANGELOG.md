@@ -27,7 +27,15 @@ Change categories: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Securi
 - `README.md` with project overview, architecture, preliminary register map and roadmap.
 - `.gitignore` for Vivado, PetaLinux 2023.2 (per UG1144), simulation and C build output.
 - `LICENSE` (MIT) and this `CHANGELOG.md`.
-- Requirements specification `docs/requirements/requirements_spec.md` (HM-SRS-001 rev. A, draft).
+- Requirements specification `docs/requirements/requirements_spec.md` (HM-SRS-001 rev. A, baselined).
+- Interface Control Document `docs/icd/icd.md` (HM-ICD-001 rev. A, baselined).
+- RTL architecture document `docs/architecture/hm_architecture.md` (HM-ARCH-001 rev. A).
+- RTL package `hw/rtl/hm_pkg.sv` with register map and constants from HM-ICD-001.
+- AXI4-Lite slave interface `hw/rtl/hm_axil_if.sv`.
+- Requirements traceability matrix `docs/requirements/traceability_matrix.md` (HM-RTM-001 rev. A).
+
+### Changed
+- README register map updated to match HM-ICD-001 rev. A.
 
 <!--
 ================================================================================

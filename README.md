@@ -27,15 +27,15 @@ defence and aerospace electronics:
 | Fault latching                   | Sticky status bits and error counters, cleared only explicitly         |
 | Interface definition             | Register map documented in an Interface Control Document (ICD)         |
 | Verification                     | SystemVerilog testbench with SVA assertions before hardware testing    |
-| Reproducibility                  | Vivado and PetaLinux projects regenerated from scripts, not committed   |
-| Requirements traceability        | Every requirement (`REQ-xxx`) linked to RTL, test and result            |
+| Reproducibility                  | Vivado and PetaLinux projects regenerated from scripts, not committed  |
+| Requirements traceability        | Every requirement (`REQ-xxx`) linked to RTL, test and result           |
 
 ## 2. System architecture
 
 ```
  ┌──────────────────────── Zynq UltraScale+ RFSoC (ZCU208) ────────────────────────┐
  │                                                                                 │
- │   PS ─ APU (Cortex-A53, PetaLinux)                 PL (FPGA fabric)            │
+ │   PS ─ APU (Cortex-A53, PetaLinux)                 PL (FPGA fabric)             │
  │   ┌──────────────────────────────┐                ┌───────────────────────────┐ │
  │   │ health_monitor_app (C)       │                │ health_monitor (SV IP)    │ │
  │   │   - PBIT at boot             │   M_AXI_HPM0   │  ┌─────────────────────┐  │ │
@@ -45,9 +45,9 @@ defence and aerospace electronics:
  │   ├──────────────────────────────┤                │  │ BIT engine (LFSR)   │  │ │
  │   │ UIO driver (/dev/uioX)       │ ◀───IRQ─────── │  │ Watchdog            │  │ │
  │   └──────────────────────────────┘   pl_ps_irq0   │  │ Error counters      │  │ │
- │                                                    │  └─────────────────────┘  │ │
- │                                                    └────────────┬──────────────┘ │
- └─────────────────────────────────────────────────────────────────┼────────────────┘
+ │                                                   │  └─────────────────────┘  │ │
+ │                                                   └────────────┬──────────────┘ │
+ └─────────────────────────────────────────────────────────────────┼───────────────┘
                                                                    ▼
                                                           User LEDs (status)
 ```
@@ -135,24 +135,30 @@ health_monitor_app --pbit
 
 ## 6. Register map (summary)
 
-Full definition in [`docs/icd/`](docs/icd/). Preliminary map:
+Full definition, bit by bit, in the ICD [`docs/icd/icd.md`](docs/icd/icd.md) (HM-ICD-001).
+Requirements in [`docs/requirements/`](docs/requirements/).
 
-| Offset | Name          | Access | Description                              |
-|--------|---------------|--------|------------------------------------------|
-| 0x00   | `ID`          | RO     | Magic number identifying the IP          |
-| 0x04   | `VERSION`     | RO     | Major.Minor.Patch                        |
-| 0x08   | `BUILD_DATE`  | RO     | Synthesis timestamp                      |
-| 0x0C   | `GIT_HASH`    | RO     | Short git commit hash of the build       |
-| 0x10   | `SCRATCH`     | RW     | Read/write test register                 |
-| 0x14   | `CONTROL`     | RW     | BIT start, watchdog enable, IRQ enable   |
-| 0x18   | `STATUS`      | RO/W1C | BIT result, watchdog timeout (sticky)    |
-| 0x1C   | `WDG_KICK`    | WO     | Watchdog service register                |
-| 0x20   | `ERR_COUNT`   | RO     | Accumulated error counter                |
+| Offset | Name          | Access | Description                                  |
+|--------|---------------|--------|----------------------------------------------|
+| 0x00   | `ID`          | RO     | Magic number `0x484D4F4E` ("HMON")           |
+| 0x04   | `VERSION`     | RO     | MAJOR.MINOR.PATCH                            |
+| 0x08   | `BUILD_TIME`  | RO     | Build time (Unix epoch)                      |
+| 0x0C   | `GIT_HASH`    | RO     | Short git commit hash of the build           |
+| 0x10   | `BUILD_INFO`  | RO     | Build flags (dirty tree)                     |
+| 0x14   | `SCRATCH`     | RW     | Read/write test register                     |
+| 0x18   | `CONTROL`     | RW     | BIT start, fault injection, watchdog enable/lock |
+| 0x1C   | `STATUS`      | RO     | Live BIT and watchdog state                  |
+| 0x20   | `EVENT`       | W1C    | Sticky event and error flags                 |
+| 0x24   | `IRQ_ENABLE`  | RW     | Interrupt enable per event                   |
+| 0x28   | `WDG_TIMEOUT` | RW     | Watchdog timeout (µs)                        |
+| 0x2C   | `WDG_KICK`    | WO     | Watchdog service (key `0x5AFEC0DE`)          |
+| 0x30   | `WDG_COUNT`   | RO     | Watchdog remaining time (µs)                 |
+| 0x34   | `ERR_COUNT`   | RO     | Saturating error counter                     |
 
 ## 7. Development roadmap
 
 - [x] **Phase 0** – Repository structure, README, `.gitignore`
-- [ ] **Phase 1** – Requirements and ICD (register map)
+- [x] **Phase 1** – Requirements and ICD (register map)
 - [ ] **Phase 2** – RTL in SystemVerilog + testbench with SVA
 - [ ] **Phase 3** – IP packaging and Vivado block design (Tcl)
 - [ ] **Phase 4** – PetaLinux project, device tree and UIO
