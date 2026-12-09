@@ -27,6 +27,7 @@ Change categories: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Securi
 - `README.md` with project overview, architecture, preliminary register map and roadmap.
 - `.gitignore` for Vivado, PetaLinux 2023.2 (per UG1144), simulation and C build output.
 - `LICENSE` (MIT) and this `CHANGELOG.md`.
+- Requirements specification `docs/requirements/requirements_spec.md` (HM-SRS-001 rev. A, draft).
 
 <!--
 ================================================================================
